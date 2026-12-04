@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrainQuest – Programming Quiz</title>
+  <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo">‹ BRAIN<span>QUEST</span> ›</div>
+    <nav>
+      <a href="#">Dashboard</a>
+      <a href="#">Projects</a>
+      <a href="#" class="active">Certification</a>
+      <a href="#">Account</a>
+    </nav>
+    <p class="side-title">Quick Actions</p>
+    <nav class="sub">
+      <a href="#">Generate Code</a>
+      <a href="#">Convert Code</a>
+      <a href="#">Explain Code</a>
+      <a href="#">Fix Code</a>
+      <a href="#">Complete Project</a>
+      <a href="#">Create Landing Page</a>
+    </nav>
+    <button id="resetBtn" class="logout">Reset progress</button>
+  </aside>
+
+  <main>
+    <!-- Home: topic selection -->
+    <section id="homeView">
+      <header class="top">
+        <div>
+          <h1>Programming Quiz</h1>
+          <p class="muted">Test your knowledge and earn certificates</p>
+        </div>
+        <button class="outline" id="historyBtn">View history</button>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><span>Quizzes completed</span><b id="statDone">0</b></div>
+        <div class="stat"><span>Accuracy</span><b id="statAcc">0%</b></div>
+        <div class="stat"><span>Global ranking</span><b>--</b></div>
+        <div class="stat"><span>Certificates</span><b id="statCert">0</b></div>
+      </div>
+
+      <h2>Choose a topic</h2>
+      <div id="topics" class="grid"></div>
+    </section>
+
+    <!-- Quiz: one question at a time -->
+    <section id="quizView" hidden>
+      <header class="top">
+        <div>
+          <h1 id="quizTitle"></h1>
+          <p class="muted" id="quizCount"></p>
+        </div>
+        <button class="outline" id="quitBtn">Quit quiz</button>
+      </header>
+      <div class="bar"><div id="barFill"></div></div>
+      <div class="qcard">
+        <h3 id="questionText"></h3>
+        <div id="options" class="options"></div>
+        <div class="qfoot">
+          <span id="feedback" class="muted"></span>
+          <button class="primary" id="nextBtn" disabled>Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="resultView" hidden>
+      <div class="qcard result">
+        <p class="muted">Final score</p>
+        <div class="score" id="scoreText"></div>
+        <p id="scoreMsg"></p>
+        <div class="qfoot center">
+          <button class="outline" id="retryBtn">Try again</button>
+          <button class="primary" id="homeBtn">Back to topics</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="historyView" hidden>
+      <header class="top">
+        <h1>History</h1>
+        <button class="outline" id="historyBack">Back</button>
+      </header>
+      <div id="historyList" class="qcard"></div>
+    </section>
+  </main>
+
+  <script src="question.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
